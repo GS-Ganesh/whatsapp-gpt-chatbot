@@ -1,0 +1,557 @@
+{
+  "name": "Whatsapp GPT style bot",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-bot",
+        "responseMode": "lastNode",
+        "responseData": "noData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        128
+      ],
+      "id": "65ee7ccf-e65d-48bf-80a3-25aee9e29318",
+      "name": "Webhook",
+      "webhookId": "1c8128e3-b34d-4305-8d86-1dfc6239c986"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c7724a31-cdcf-4846-bdb0-3bd9dc1e436b",
+              "name": "userMessage",
+              "value": "={{ $json.body.Body }}",
+              "type": "string"
+            },
+            {
+              "id": "2b231f51-2373-4a56-9e8c-d0c698764d1d",
+              "name": "fromNumber",
+              "value": "={{ $json.body.From }}",
+              "type": "string"
+            },
+            {
+              "id": "255990e6-59a9-440e-94ce-1911ec1c6a8b",
+              "name": "toNumber",
+              "value": "={{ $json.body.To }}",
+              "type": "string"
+            },
+            {
+              "id": "a19d508a-14cb-4dc5-911d-e58424506be8",
+              "name": "userName",
+              "value": "={{ $json.body.ProfileName }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        128
+      ],
+      "id": "a3f65b2e-6125-42a1-8cc1-3033837013f5",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "143ff420-c4fb-4a86-8bfe-2ff4902d1a6e",
+              "leftValue": "={{ $json.userMessage.toLowerCase().trim() }}",
+              "rightValue": "hi",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "bfc00f6d-39af-4794-981d-5887f716c4db",
+              "leftValue": "={{ $json.userMessage.toLowerCase().trim() }}",
+              "rightValue": "hello",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "1ce8d5f2-e61a-4c08-813c-5180f77db2fc",
+              "leftValue": "={{ $json.userMessage.toLowerCase().trim() }}",
+              "rightValue": "start",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        128
+      ],
+      "id": "7c50909a-d50f-497a-b330-87a3e371cacb",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fd389d79-f153-4140-bf79-4058f7ee0d1c",
+              "name": "aiResponse",
+              "value": "👋 Hello! I'm your AI Assistant I can help you with: - Answering questions - Creative writing - Problem solving - General conversation  Just type your message, and I'll respond. Type 'bye' when you're done!",
+              "type": "string"
+            },
+            {
+              "id": "4cc4a7c0-145a-4dc6-b588-0db6cc704a0c",
+              "name": "fromNumber",
+              "value": "={{ $json.fromNumber }}",
+              "type": "string"
+            },
+            {
+              "id": "18a1060a-e125-41de-b127-1268d64939fb",
+              "name": "toNumber",
+              "value": "={{ $json.toNumber }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1248,
+        -96
+      ],
+      "id": "67cdc7b7-d4ab-445c-a462-730662a577b1",
+      "name": "Greeting Message"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d9286d5e-0028-4f38-b44c-d9b9aac8d8c2",
+              "leftValue": "={{ $json.userMessage.toLowerCase().trim() }}",
+              "rightValue": "bye",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "c3723eba-ba88-4c34-99e8-5a1cdfa8d85e",
+              "leftValue": "={{ $json.userMessage.toLowerCase().trim() }}",
+              "rightValue": "goodbye",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "50ab31b2-2459-4072-9027-ab5c63478d1c",
+              "leftValue": "={{ $json.userMessage.toLowerCase().trim() }}",
+              "rightValue": "thanks",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "1104799f-4115-4d6e-a6a4-34704611f765",
+              "leftValue": "={{ $json.userMessage.toLowerCase().trim() }}",
+              "rightValue": "thank you",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "319045b9-f3a5-4e72-a85c-7772b28b40cf",
+              "leftValue": "={{ $json.userMessage.toLowerCase().trim() }}",
+              "rightValue": "quit",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        224
+      ],
+      "id": "b49e5e6a-d15a-4899-8727-3a555f2d946c",
+      "name": "Check Goodbye"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9e38e4ae-54f6-45e2-a97e-cd38ef39f98b",
+              "name": "aiResponse",
+              "value": "Thank you for chatting with me! 🙏  I enjoyed our conversation. Feel free to message me anytime you need help!  Have a wonderful day! 😊✨",
+              "type": "string"
+            },
+            {
+              "id": "e4011ce3-5e38-478d-9829-27612745eb7a",
+              "name": "fromNumber",
+              "value": "={{ $json.fromNumber }}",
+              "type": "string"
+            },
+            {
+              "id": "75fe146e-520a-4db4-a2bd-7217ab58fedd",
+              "name": "toNumber",
+              "value": "={{ $json.toNumber }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1248,
+        96
+      ],
+      "id": "792707ca-4e7b-4739-a0e9-6f117ee97f18",
+      "name": "Goodbye Msg"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a helpful, friendly, and intelligent WhatsApp AI assistant.\n\nYour role:\n- Answer questions clearly and concisely\n- Be warm and conversational\n- Use emojis occasionally to be friendly\n- Keep responses under 300 characters when possible\n- If you don't know something, say so honestly\n- Be helpful and supportive\n\nThe user's name is {{ $json.userName }}.\n\nUser's message: {{ $json.userMessage }}\n\nRespond to their question helpfully.",
+        "options": {
+          "systemMessage": "You are a helpful assistant"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        352
+      ],
+      "id": "1d0ad8b0-8e54-4cb1-882b-2e388e7989a0",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        976,
+        576
+      ],
+      "id": "8ea0221a-a5c4-4ed6-a472-9c067e8cbd31",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "8ILaAUclf7fPNy1y",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "60491291-5156-4b37-a8ea-87ccbe8b67a4",
+              "name": "aiResponse",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            },
+            {
+              "id": "248f5d72-e217-4ebc-ba64-6994af599e67",
+              "name": "fromNumber",
+              "value": "={{ $('Edit Fields').item.json.fromNumber }}",
+              "type": "string"
+            },
+            {
+              "id": "6bbb9d7b-9025-45b7-bd58-11d25845d6f4",
+              "name": "toNumber",
+              "value": "={{ $('Edit Fields').item.json.toNumber }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1248,
+        352
+      ],
+      "id": "651b35dd-3927-4b7b-b381-d15f369714fe",
+      "name": "Format AI Response"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1472,
+        80
+      ],
+      "id": "0775e466-dd04-4db5-b2e6-d73bfbd0cdb1",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "from": "={{ $json.toNumber }}",
+        "to": "={{ $json.fromNumber }}",
+        "message": "={{ $json.aiResponse }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        1696,
+        96
+      ],
+      "id": "ea34636d-1a86-409f-adca-e9d38b1f6f96",
+      "name": "Send an SMS/MMS/WhatsApp message",
+      "credentials": {
+        "twilioApi": {
+          "id": "e1swm1BtIs1YIOVP",
+          "name": "Twilio account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "gsganesh.app.n8n.cloud",
+            "user-agent": "TwilioProxy/1.1",
+            "content-length": "556",
+            "accept": "*/*",
+            "accept-encoding": "gzip, br",
+            "cdn-loop": "cloudflare; loops=1; subreqs=1",
+            "cf-connecting-ip": "54.166.32.146",
+            "cf-ew-via": "15",
+            "cf-ipcountry": "US",
+            "cf-ray": "989ba3b886bdc953-IAD",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/x-www-form-urlencoded",
+            "i-twilio-idempotency-token": "c93f2927-c293-4b10-977c-9b3d7fecbdb3",
+            "x-forwarded-for": "54.166.32.146, 172.68.245.191",
+            "x-forwarded-host": "gsganesh.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-gwc-26-7b6dc7c86c-96shf",
+            "x-home-region": "us1",
+            "x-is-trusted": "yes",
+            "x-real-ip": "54.166.32.146",
+            "x-twilio-signature": "Yytxtc8N4zY+111xyDoVXbh62jY="
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "SmsMessageSid": "SM9b393df5b52a357f04460fd0e027dc29",
+            "NumMedia": "0",
+            "ProfileName": "Ganesh GS",
+            "MessageType": "text",
+            "SmsSid": "SM9b393df5b52a357f04460fd0e027dc29",
+            "WaId": "919686540488",
+            "SmsStatus": "received",
+            "Body": "Hi",
+            "To": "whatsapp:+14155238886",
+            "NumSegments": "1",
+            "ReferralNumMedia": "0",
+            "MessageSid": "SM9b393df5b52a357f04460fd0e027dc29",
+            "AccountSid": "AC44851fc65db5666a152d7a1986ffb1b1",
+            "ChannelMetadata": "{\"type\":\"whatsapp\",\"data\":{\"context\":{\"ProfileName\":\"Ganesh GS\",\"WaId\":\"919686540488\"}}}",
+            "From": "whatsapp:+919686540488",
+            "ApiVersion": "2010-04-01"
+          },
+          "webhookUrl": "https://gsganesh.app.n8n.cloud/webhook/whatsapp-bot",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Greeting Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check Goodbye",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Goodbye": {
+      "main": [
+        [
+          {
+            "node": "Goodbye Msg",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Format AI Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format AI Response": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Greeting Message": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Goodbye Msg": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8562984f-d443-4304-a0a3-196f2b94572f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3e9c0c32ad8709b1bd94554d0bea18594e4d2ffe4861ff45d6af2bf5212453a2"
+  },
+  "id": "zDMmNmvmrSTgrw4R",
+  "tags": []
+}
